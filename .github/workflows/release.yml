@@ -47,7 +47,7 @@ jobs:
         run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA" || { echo "HEAD is not $GITHUB_SHA"; exit 1; }
       # setup-uv's default cache setting ("auto") leaves the cache off for tag pushes, so a
       # release never builds from a cache another workflow wrote.
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       # Build requirements pinned with hashes, so a release never builds with a version that was
       # published minutes ago. Refresh: see CONTRIBUTING.md, Releases.
       - run: uv build --build-constraints build-constraints.txt --require-hashes
