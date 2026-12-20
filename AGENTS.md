@@ -43,8 +43,8 @@ uv run mypy                   # strict
 - **Docs describe the current state**: update `docs/` (the website), `README.md` and
   `CHANGELOG.md` (Keep a Changelog, under `[Unreleased]`) in the same change.
 - **Website**: `docs/` and `zensical.toml`, built by `.github/workflows/docs.yml` with the shared
-  design from eizedev/brand (`docs-site/`); `docs/assets/site.css` is copied in at build time and
-  not committed.
+  design from eizedev/brand (`docs-site/`); `docs/assets/site.css` and the footer
+  `overrides/partials/copyright.html` are copied in at build time and not committed.
 - Commit messages follow Conventional Commits.
 - **`.claude/settings.json`** keeps claude.ai session links out of commits and pull requests
   (`attribution.sessionUrl: false`) and denies reads of secret files. Cloud sessions read only
