@@ -96,9 +96,9 @@ def lldp_port_if_index(
     local = lldp.ports.get(port_num)
     if local and local.port_id and local.port_id_subtype in _LLDP_PORT_NAME_SUBTYPES:
         # The switch's own names first; an alias is set by people and may repeat another name.
-        for field in ("name", "descr", "alias"):
+        for name_attr in ("name", "descr", "alias"):
             for interface in interfaces.values():
-                if getattr(interface, field) == local.port_id:
+                if getattr(interface, name_attr) == local.port_id:
                     return interface.index
     return port_num if port_num in interfaces else None
 
